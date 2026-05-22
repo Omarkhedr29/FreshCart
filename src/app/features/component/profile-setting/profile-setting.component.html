@@ -1,0 +1,154 @@
+<div class="min-h-screen bg-gray-50/50">
+    <div class="bg-linear-to-br from-green-600 via-green-500 to-green-400 text-white">
+        <div class="container mx-auto px-4 py-10 sm:py-12">
+            <div class="flex items-center gap-2 text-sm text-white/70 mb-6">
+                <a routerLink="/home" class="hover:text-white transition-all duration-200">Home</a>
+                <span class="text-white/40">/</span>
+                <span class="text-white font-medium">My Account</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30">
+                    <i class="fa-solid fa-user text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">My Account</h1>
+                    <p class="text-white/80 mt-1">Manage your addresses and account settings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+            <aside class="w-full lg:w-72 shrink-0">
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-gray-100">
+                        <h2 class="font-bold text-gray-900">My Account</h2>
+                    </div>
+                    <ul class="p-2">
+                        <li>
+                            <a routerLink="/profile/addresses" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                <div class="size-9 rounded-[0.5rem] flex items-center justify-center transition-all bg-gray-100 text-gray-500 group-hover:bg-gray-200">
+                                    <i class="fa-solid fa-location-dot text-sm"></i>
+                                </div>
+                                <span class="font-medium flex-1">My Addresses</span>
+                                <i class="fa-solid fa-chevron-right text-xs transition-transform text-gray-400"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/profile/settings" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group bg-green-50 text-green-700">
+                                <div class="w-9 h-9 rounded-[0.5rem] flex items-center justify-center transition-all bg-green-500 text-white">
+                                    <i class="fa-solid fa-gear text-sm"></i>
+                                </div>
+                                <span class="font-medium flex-1">Settings</span>
+                                <i class="fa-solid fa-chevron-right text-xs transition-transform text-green-500"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            <main class="flex-1 min-w-0">
+                <div class="space-y-6">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Account Settings</h2>
+                        <p class="text-gray-500 text-sm mt-1">Update your profile information and change your password</p>
+                    </div>
+                    <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+                        <div class="p-6 sm:p-8 border-b border-gray-100">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-user text-2xl text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Profile Information</h3>
+                                    <p class="text-sm text-gray-500">Update your personal details</p>
+                                </div>
+                            </div>
+                            <form class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required type="text" value="Lareina James">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input placeholder="Enter your email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required type="email" value="">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required type="tel" value="">
+                                </div>
+                                <div class="pt-4">
+                                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-all disabled:opacity-50 shadow-lg shadow-green-600/25">
+                                        <i class="fa-solid fa-floppy-disk"></i>
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-6 sm:p-8 bg-gray-50">
+                            <h3 class="font-bold text-gray-900 mb-4">Account Information</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-500">User ID</span>
+                                    <span class="font-mono text-gray-700">—</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-500">Role</span>
+                                    <span class="px-3 py-1 rounded-[0.5rem] bg-green-100 text-green-700 font-medium capitalize">user</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-lock text-2xl text-amber-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Change Password</h3>
+                                    <p class="text-sm text-gray-500">Update your account password</p>
+                                </div>
+                            </div>
+                            <form class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
+                                    <div class="relative">
+                                        <input placeholder="Enter your current password" class="w-full px-4 py-3 pr-12 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required [type]="showCurrentPassword() ? 'text':'password'" value="">
+                                        <button type="button" (click)="showCurrentPassword.update(p => !p)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i [class]="showCurrentPassword() ? 'fa-solid fa-eye-slash':'fa-solid fa-eye'"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
+                                    <div class="relative">
+                                        <input placeholder="Enter your new password" class="w-full px-4 py-3 pr-12 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required minlength="6" [type]="showNewPassword() ? 'text':'password'" value="">
+                                        <button type="button" (click)="showNewPassword.update(p => !p)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i [class]="showNewPassword() ? 'fa-solid fa-eye-slash':'fa-solid fa-eye'"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Must be at least 6 characters</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirm New Password</label>
+                                    <div class="relative">
+                                        <input placeholder="Confirm your new password" class="w-full px-4 py-3 pr-12 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all" required [type]="showRePassword() ? 'text':'password'" value="">
+                                        <button type="button" (click)="showRePassword.update(p => !p)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i [class]="showRePassword() ? 'fa-solid fa-eye-slash':'fa-solid fa-eye'"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="pt-4">
+                                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-all disabled:opacity-50 shadow-lg shadow-amber-600/25">
+                                        <i class="fa-solid fa-lock"></i>
+                                        Change Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>

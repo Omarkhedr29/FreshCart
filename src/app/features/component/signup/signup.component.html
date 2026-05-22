@@ -1,0 +1,154 @@
+<div class="container py-10 mx-auto">
+    <div class="max-w-7xl mx-auto gap-12 grid grid-cols-1 lg:grid-cols-2 justify-center items-center p-4">
+        <div class="font-medium text-gray-700">
+            <h1 class="font-bold text-4xl mb-2">Welcome to <span class="text-green-600">FreshCart</span></h1>
+            <p class="text-xl mb-4">Join thousands of happy customers who enjoy fresh groceries delivered right to their doorstep.</p>
+            <ul class="flex gap-6 flex-col my-8">
+                <li class="flex gap-4">
+                    <span class="size-12 bg-green-200 text-green-600 rounded-full text-lg flex justify-center items-center"><i class="fa-solid fa-star"></i></span>
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-lg text-gray-700">Premium Quality</span>
+                        <span class="text-gray-600">Premium quality products sourced from trusted suppliers.</span>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="size-12 bg-green-200 text-green-600 rounded-full text-lg flex justify-center items-center"><i class="fa-solid fa-truck-fast"></i></span>
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-lg text-gray-700">Fast Delivery</span>
+                        <span class="text-gray-600">Same-day delivery available in most areas</span>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="size-12 bg-green-200 text-green-600 rounded-full text-lg flex justify-center items-center"><i class="fa-solid fa-shield-halved"></i></span>
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-lg text-gray-700">Secure Shopping</span>
+                        <span class="text-gray-600">Your data and payments are completely secure</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="p-4 rounded-md shadow-sm">
+                <div class="flex gap-4 mb-4">
+                    <img src="img/signupAvatar.png" alt="" class="size-12 rounded-full">
+                    <div class="flex flex-col">
+                        <span>Sarah Johnson</span>
+                        <span class="text-yellow-300">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+                </div>
+                <q class="text-gray-600">FreshCart has transformed my shopping experience. The quality of the products is outstanding, and the delivery is always on time. Highly recommend!</q>
+            </div>
+        </div>
+        <div class="px-6 py-10 shadow-lg rounded-2xl text-center text-gray-700">
+            <h2 class="text-3xl font-semibold mb-2">Create Your Account</h2>
+            <p class="font-medium mb-2">Start your fresh journey with us today</p>
+            <div class="flex flex-row gap-2 text-gray-800 py-8">
+                <button class="grow border rounded-xl border-gray-300 font-semibold text-gray-700 hover:bg-gray-100 duration-200 py-2">
+                    <i class="fa-brands fa-google me-2 text-red-500"></i>Google
+                </button>
+                <button class="grow border rounded-xl border-gray-300 font-semibold text-gray-700 hover:bg-gray-100 duration-200">
+                    <i class="fa-brands fa-facebook me-2 text-blue-600"></i>Facebook
+                </button>
+            </div>
+            <div class="flex flex-row flex-nowrap justify-center items-center mt-1">
+                <span class="border-b-2 border-t border-gray-300/30 grow"></span>
+                <p class="mx-4 font-medium">or</p>
+                <span class="border-b-2  border-t border-gray-300/30 grow"></span>
+            </div>
+            <form (ngSubmit)="signup()" [formGroup]="signupForm" class="flex flex-col gap-6 text-start">
+                <div class="flex flex-col gap-2">
+                    <label for="name" class="font-medium">Name*</label>
+                    <div class="relative">
+                        <input formControlName="name" type="text" id="name" class="text-gray-700 font-medium block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-green-600 focus:ring-0 placeholder:text-gray-400 duration-150" placeholder="Ali">
+                        @let nameInput = this.signupForm.get("name");
+                    </div>
+                    <p class="text-sm text-red-500 font-medium">
+                        @if (nameInput?.touched && nameInput?.hasError("required") ) {*Please enter your name
+                        }@else if (nameInput?.touched && nameInput?.hasError("pattern")) {*Name is too short}
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="email" class="font-medium">Email*</label>
+                    <div class="relative">
+                        <input (input)="accountExists.set(false)" formControlName="email" type="text" id="email" class="text-gray-700 font-medium block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-green-600 focus:ring-0 placeholder:text-gray-400 duration-150" placeholder="ali@example.com">
+                        @let emailInput = this.signupForm.get("email");
+                    </div>
+                    <p class="text-sm text-red-500 font-medium">
+                        @if (emailInput?.touched && emailInput?.hasError("required") ) {*Please enter your email
+                        }@else if (emailInput?.touched && emailInput?.hasError("email")) {*Invalid email address}
+                        @if (accountExists()) {*An account with this email already exists}
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="password" class="font-medium">Password*</label>
+                    <div class="relative">
+                        <input formControlName="password" type="password" id="password" class="text-gray-700 font-medium block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-green-600 focus:ring-0 placeholder:text-gray-400 duration-150" placeholder="create a strong password">
+                        @let passwordInput = this.signupForm.get("password");
+                    </div>
+                        @if (passwordInput?.touched && passwordInput?.hasError("required") ) {
+                            <p class="text-sm text-red-500 font-medium">*Please enter your password</p>
+                        }@else if (passwordInput?.touched && passwordInput?.hasError("pattern")) {
+                            <p class="text-sm text-red-500 font-medium">*Password must be at least 8 characters long</p>
+                        }
+                    <div class="flex flex-col">
+                        <div class="flex gap-2 items-center">
+                            <div class="w-full h-1 bg-gray-200 overflow-hidden relative">
+                                <div class="w-full h-1 bg-gray-200 rounded-md"></div>
+                                <span [style.width.%]="passStrength()" [class]="strengthColor()" class="h-1 rounded-md absolute left-0 top-0 duration-200"></span>
+                            </div>
+                            <p class="text-sm font-medium min-w-12.5">
+                                {{strengthText()}}
+                            </p>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium">Must be at least 8 characters with numbers and symbols</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="rePassword" class="font-medium">Confirm Password*</label>
+                    <div class="relative">
+                        <input formControlName="rePassword" type="password" id="rePassword" class="text-gray-700 font-medium block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-green-600 focus:ring-0 placeholder:text-gray-400 duration-150" placeholder="confirm your password">
+                        @let rePasswordInput = this.signupForm.get("rePassword");
+                    </div>
+                    <p class="text-sm text-red-500 font-medium">
+                        @if (rePasswordInput?.touched && rePasswordInput?.hasError("required") ) {*Please enter your rePassword
+                        }@else if (rePasswordInput?.touched && rePasswordInput?.hasError("notMatch")) {*Passwords do not match}
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="phone" class="font-medium">Phone Number*</label>
+                    <div class="relative">
+                        <input formControlName="phone" type="text" id="phone" class="text-gray-700 font-medium block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-green-600 focus:ring-0 placeholder:text-gray-400 duration-150" placeholder="+1 234 567 8900">
+                        @let phoneInput = this.signupForm.get("phone");
+                    </div>
+                    <p class="text-sm text-red-500 font-medium">
+                        @if (phoneInput?.touched && phoneInput?.hasError("required") ) {*Please enter your phone number
+                        }@else if (phoneInput?.touched && phoneInput?.hasError("pattern")) {*Only Egyptian phone numbers are allowed}
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="iAgree" class="font-medium text-gray-700">
+                        <input #iAgree id="iAgree" type="checkbox" value="" class="w-4 h-4 border border-gray-800 rounded-xxs bg-neutral-secondary-medium text-green-600 hover:text-green-700 me-3 focus:ring-0">
+                        I agree to the <a routerLink="/terms" class="text-green-600 hover:underline">Terms of Service</a> and <a routerLink="/privacy" class="text-green-600 hover:underline">Privacy Policy</a> *
+                    </label>
+                    <p class="text-sm text-red-500 font-medium">
+                        @if ( !iAgreeValue() ) {*You must accept the terms and conditions}
+                    </p>
+                </div>
+                <button type="submit" [disabled]="isLoading()" class="w-full rounded-md px-4 py-2 font-semibold text-white bg-green-600 hover:bg-green-700 duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    @if(isLoading()){
+                        <i class="fa-solid fa-spinner fa-spin me-2"></i> Creating Account...
+                    }@else {
+                        <i class="fa-solid fa-user-plus me-2"></i> Create My Account
+                    }
+                </button>
+            </form>
+            <p class="font-medium text-gray-600 pt-10 border-t border-gray-100 my-4">
+                Already have an account? <a routerLink="/login" class="text-green-600 font-medium hover:underline">Sign In</a>
+            </p>
+        </div>
+    </div>
+</div>

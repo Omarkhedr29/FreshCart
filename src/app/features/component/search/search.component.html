@@ -1,0 +1,230 @@
+<div class="min-h-screen bg-gray-50/50">
+    <div class="bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                <a class="hover:text-green-600 transition-all" href="/">Home</a>
+                <span class="text-gray-300">/</span>
+                <span class="text-gray-900 font-medium">Search Results</span>
+            </div>
+            <form class="max-w-2xl">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input placeholder="Search for products..." class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition-all text-lg" type="text" value="a">
+                </div>
+            </form>
+            <div class="mt-4">
+                <h1 class="text-2xl font-bold text-gray-900">Search Results for "a"</h1>
+                <p class="text-gray-500 text-sm mt-1">We found 0 products for you</p>
+            </div>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex gap-8">
+            <aside class="hidden lg:block w-64 shrink-0">
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 sticky top-24">
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-gray-900">Categories</h3>
+                            </div>
+                            <div class="space-y-2 max-h-52 overflow-y-auto">
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Music</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Men's Fashion</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Women's Fashion</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">SuperMarket</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Baby & Toys</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Home</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Books</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Beauty &amp; Health</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Mobiles</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Electronics</span>
+                                </label>
+                            </div>
+                        </div>
+                        <hr class="border-gray-100">
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-4">Price Range</h3>
+                            <div class="grid grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="text-xs text-gray-500 mb-1 block">Min (EGP)</label>
+                                    <input placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none" type="number" value="">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-500 mb-1 block">Max (EGP)</label>
+                                    <input placeholder="No limit" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none" type="number" value="">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">
+                                    Under 500
+                                </button>
+                                <button class="px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">
+                                    Under 1K
+                                </button>
+                                <button class="px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">
+                                    Under 5K
+                                </button>
+                                <button class="px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">
+                                    Under 10K
+                                </button>
+                            </div>
+                        </div>
+                        <hr class="border-gray-100">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-gray-900">Brands</h3>
+                            </div>
+                            <div class="space-y-2 max-h-52 overflow-y-auto">
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Canon</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Dell</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Lenovo</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">SONY</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Infinix</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-all">Realme</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">HONOR</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Nokia</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">OPPO</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Huawei</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Apple</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Xiaomi</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Samsung</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Jack &amp; Jones</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer group">
+                                    <input class="w-4 h-4 rounded border-gray-300 text-green-600 focus:ring-green-500" type="checkbox">
+                                    <span class="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">LC Waikiki</span>
+                                </label>
+                            </div>
+                        </div>
+                        <hr class="border-gray-100">
+                        <button class="w-full py-2.5 rounded-lg border border-gray-200 text-gray-600 text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition-colors">
+                            Clear All Filters
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            <main class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
+                    <div class="flex items-center gap-4">
+                        <button class="lg:hidden flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-all">
+                            <i class="fa-solid fa-sliders"></i>Active Filters
+                        </button>
+                        <div class="flex items-center gap-1 bg-white rounded-lg border border-gray-200 p-1">
+                            <button class="p-2 rounded-md transition-all bg-green-600 text-white">
+                                <i class="fa-solid fa-grip-vertical"></i>
+                            </button>
+                            <button class="p-2 rounded-md transition-all text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-500">Sort by:</span>
+                        <select class="px-3 py-2 rounded-lg border border-gray-200 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none bg-white">
+                            <option value="">Relevance</option>
+                            <option value="price">Price: Low to High</option>
+                            <option value="-price">Price: High to Low</option>
+                            <option value="-ratingsAverage">Rating: High to Low</option>
+                            <option value="title">Name: A to Z</option>
+                            <option value="-title">Name: Z to A</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-6 flex items-center gap-2 flex-wrap">
+                    <span class="text-sm text-gray-500 flex items-center gap-1">
+                        <i class="fa-solid fa-filter text-xs"></i>Active:
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gray-100 text-gray-700 text-xs">
+                        "a"
+                        <button class="hover:text-red-500">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                    <button class="text-xs text-gray-500 hover:text-gray-700 underline ml-2">
+                        Clear all
+                    </button>
+                </div>
+                <div class="text-center py-20">
+                    <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-5">
+                        <i class="fa-solid fa-magnifying-glass text-3xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">No Products Found</h3>
+                    <p class="text-gray-500 mb-6">Try adjusting your search or filters to find what you're looking for.</p>
+                    <button class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-all">
+                        Clear Filters
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>

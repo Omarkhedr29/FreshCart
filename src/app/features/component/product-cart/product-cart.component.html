@@ -1,0 +1,67 @@
+<div class="bg-white border border-gray-200 rounded-lg hover:-translate-y-1.5 hover:shadow-lg duration-300 overflow-hidden">
+    <div class="relative">
+        <img src="{{product().imageCover}}" class="w-full h-60 object-contain bg-white" alt="{{product().slug}}">
+        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+            @if (wishlistLoading()) {
+                <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-red-500 hover:text-red-600" title="Remove from wishlist cursor-wait">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                </button>
+            }@else if (isInWishlist()) {
+                <button (click)="removeFromWishlist(product()._id)" class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-red-500 hover:text-red-600 cursor-pointer" title="Remove from wishlist">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            }@else {
+                <button (click)="addToWishlist(product()._id)" class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500 cursor-pointer`" title="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            }
+            <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-green-600 shadow-sm">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+            <a routerLink="/products/{{product().id}}" class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-green-600 shadow-sm">
+                <i class="fa-regular fa-eye"></i>
+            </a>
+        </div>
+        @if (product().priceAfterDiscount) {
+            <div class="absolute top-3 left-3">
+                <span class="bg-red-500 text-white text-xs px-2 py-1 rounded">{{((product().price - product().priceAfterDiscount!) / product().price) * 100 | number:'1.0-0'}}%</span>
+            </div>
+        }
+    </div>
+    <div class="p-4">
+        <div class="text-xs text-gray-500 mb-1">{{product().category.name}}</div>
+        <h3 class="font-medium mb-1 cursor-pointer " title="{{product().title}}">
+            <a routerLink="" class="line-clamp-2">{{product().title}}</a>
+        </h3>
+        <div class="flex items-center mb-2">
+            <div class="flex text-amber-400 mr-2">
+                <div class="text-yellow-400">
+                    @for (star of [1, 2, 3, 4, 5]; track $index) {
+                        @if (product().ratingsAverage >= star) {
+                            <i class="fa-solid fa-star"></i>
+                        }@else if (star - 0.5 <= product().ratingsAverage) {
+                            <i class="fa-solid fa-star-half-stroke"></i>   
+                        }@else {
+                           <i class="fa-regular fa-star"></i>}
+                    }
+                </div>
+            </div>
+            <span class="text-xs text-gray-500">{{product().ratingsAverage}} ({{product().ratingsQuantity}})</span>
+        </div>
+        <div class="flex items-center justify-between">
+            @if (product().priceAfterDiscount) {
+                <div class="flex gap-2 items-center flex-col xl:flex-row">
+                    <span class="text-lg font-bold text-green-600">{{product().priceAfterDiscount}} EGP</span>
+                    <span class="text-sm text-gray-500 line-through">{{product().price}} EGP</span>
+                </div>
+            }@else {
+                <div>
+                    <span class="text-lg font-bold text-gray-800">{{product().price}} EGP</span>
+                </div>
+            }
+            <button (click)="addToCart(product()._id)" [class]="cartDone()? 'bg-green-500!' : cartLoading()? 'opacity-50' : ''" class="h-10 w-10 rounded-full flex items-center justify-center transition text-white bg-green-600 hover:bg-green-700 disabled:opacity-70" tabindex="0">
+                <i [class]="cartDone()? 'fa-solid fa-check' :  cartLoading()? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-plus'"></i>
+            </button>
+        </div>
+    </div>
+</div>

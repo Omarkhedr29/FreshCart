@@ -1,0 +1,137 @@
+<div class="min-h-screen bg-gray-50/50">
+    @if (!isLoading() && products().length === 0) {
+        <div class="container mx-auto px-4 py-20">
+            <div class="max-w-sm mx-auto text-center">
+                <div class="size-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-regular fa-heart text-3xl text-gray-400"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900 mb-2">Your wishlist is empty</h2>
+                <p class="text-gray-500 text-sm mb-6">Browse products and save your favorites here.</p>
+                <div class="flex flex-col gap-3">
+                    <a routerLink="/products" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors">
+                        Browse Products<i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }@else if (isLoading()) {
+        <div class="flex items-center justify-center py-32">
+            <div class="text-center">
+                <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 animate-spin mb-4"></i>
+                <p class="text-gray-500">Loading wishlist...</p>
+            </div>
+        </div>
+    }@else {
+        <div class="bg-white border-b border-gray-100">
+            <div class="container mx-auto px-4 py-8">
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <a routerLink="/home" class="hover:text-green-600 transition-colors">Home</a>
+                    <span>/</span>
+                    <span class="text-gray-900 font-medium">Wishlist</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center">
+                            <i class="fa-solid fa-heart text-xl text-red-500"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">My Wishlist</h1>
+                            <p class="text-gray-500 text-sm">
+                                {{ products().length > 1 ?  `${products().length} items` : `${products().length} item` }} saved
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+                <div class="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-gray-50 border-b border-gray-100 text-sm font-medium text-gray-500">
+                    <div class="col-span-6">Product</div>
+                    <div class="col-span-2 text-center">Price</div>
+                    <div class="col-span-2 text-center">Status</div>
+                    <div class="col-span-2 text-center">Actions</div>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    @for (item of products(); track item._id) {
+                        @let inCart = isProductInCart(item._id);
+                        <div class="relative grid grid-cols-1 md:grid-cols-12 gap-4 p-4 md:px-6 md:py-5 items-center hover:bg-gray-50/50 transition-colors">
+                            <div class="md:col-span-6 flex items-center gap-4">
+                                <a routerLink="/products/{{item._id}}" class="w-20 h-20 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden shrink-0">
+                                    <img alt="" class="w-full h-full object-contain p-2" src="{{item.imageCover}}">
+                                </a>
+                                <div class="min-w-0">
+                                    <a routerLink="/products/{{item._id}}" class="font-medium text-gray-900 hover:text-green-600 transition-colors line-clamp-2">
+                                        {{item.title}}
+                                    </a>
+                                    <p class="text-sm text-gray-400 mt-1">{{item.category.name}}</p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 flex md:justify-center items-center gap-2">
+                                <div class="text-right md:text-center">
+                                    @if (item.priceAfterDiscount) {
+                                        <div class="text-right md:text-center">
+                                            <div class="font-semibold text-gray-900">{{item.priceAfterDiscount}} EGP</div>
+                                            <div class="text-sm text-gray-400 line-through">{{item.price}} EGP</div>
+                                        </div>
+                                    }@else {
+                                        <div class="font-semibold text-gray-900">{{item.price}} EGP</div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 flex md:justify-center">
+                                <span class="md:hidden text-sm text-gray-500 mr-2">Status:</span>
+                                @if (inCart) {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                                        <i class="fa-solid fa-cart-shopping text-2xs"></i>In Cart
+                                    </span>
+                                }@else {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>In Stock
+                                    </span>
+                                }
+                            </div>
+                            <div class="md:col-span-2 flex items-center gap-2 md:justify-center">
+                                @if (doneAdded() == item._id) {
+                                    <button class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[.5rem] text-sm font-medium transition-all bg-green-500 text-white hover:bg-green-700 duration-200">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                        <span class="md:hidden lg:inline">Added!</span>
+                                    </button>
+                                }@else if (inCart) {
+                                    <a routerLink="/cart" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[.5rem] text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200">
+                                        <i class="fa-solid fa-check text-xs text-green-600"></i>
+                                        <span class="md:hidden lg:inline">View Cart</span>
+                                    </a>
+                                }@else {
+                                    <button (click)="addToCart(item._id)" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[.5rem] text-sm font-medium transition-all bg-green-600 text-white hover:bg-green-700 duration-200">
+                                        <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                        <span class="md:hidden lg:inline">Add to Cart</span>
+                                    </button>
+                                }
+                                <button (click)="removeFromWishlist(item._id)" class="size-10 rounded-[0.5rem] border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all disabled:opacity-50" title="Remove">
+                                    <i class="fa-solid fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                            @if (currentDeleting() === item._id) {
+                                <div class="absolute inset-0 z-10 flex items-center justify-center bg-white/40 backdrop-blur-[6px]">
+                                    <span class="px-4 py-2 bg-white shadow-lg rounded-full flex items-center gap-2 text-gray-700 font-medium text-sm">
+                                        <i class="fa-solid fa-spinner fa-spin text-green-600 text-base"></i>
+                                        Deleting...
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="mt-8 flex items-center justify-between">
+                <a routerLink="/products" class="text-gray-500 hover:text-green-600 text-sm font-medium transition-colors">
+                    ← Continue Shopping
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+
+
