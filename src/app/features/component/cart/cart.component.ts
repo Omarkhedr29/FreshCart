@@ -19,10 +19,8 @@ export class CartComponent {
   updatingItemId = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.isLoading.set(true)
     this.cart_wishlistS.getLoggedUserCart().subscribe({
       next:(n:any)=>{
-        // this.products.set(n.data.products);
         this.cart.set(n.data);
         this.isLoading.set(false);
       },

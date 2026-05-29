@@ -42,8 +42,8 @@ export class WishListComponent {
   isProductInCart(productId: string): boolean {
     return this.cartProducts().some((cartItem: any) => cartItem.product._id === productId);
   }
-  addToCart(productId: string) {
-    this.cwS.AddProductToCart(productId).subscribe({
+  addToCart(productId: string , product: any) {
+    this.cwS.AddProductToCart(productId , product).subscribe({
       next: (res: any) => {
         if (res.status === 'success') {
           this.cartProducts.set(res.data.products);

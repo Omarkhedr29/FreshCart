@@ -15,8 +15,12 @@ export class NavbarComponent {
   userEmail = signal("");
   isLoggedIn = signal(true);
   cart_wish = inject(CartAndWishlisService);
+  
 
-  constructor() { 
+  ngOnInit() { 
+    this.cart_wish.getLoggedUserWishlist().subscribe();
+    this.cart_wish.getLoggedUserCart().subscribe();
+    if(!this.authS.token()) return;
     this.authS.verifyToken().subscribe({
       next:(n:any)=>{
         if(n.message == "verified"){  
@@ -35,7 +39,5 @@ export class NavbarComponent {
         this.isLoggedIn.set(false);
       }
     })
-    this.cart_wish.getLoggedUserCart().subscribe();
-    this.cart_wish.getLoggedUserWishlist().subscribe();
   }
 }

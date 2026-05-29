@@ -6,16 +6,20 @@
       <div><i class="fa-solid fa-gift  text-xs me-2 text-green-600 font-medium"></i><span>New Arrivals Daily</span></div>
     </div>
     <div class="flex gap-4">
-      <a href="tel:+1 (800) 123-4567" class="hover:text-green-600"><i class="fa-solid fa-phone text-xs me-2 font-medium"></i><span>+1 (800) 123-4567</span></a>
-      <a href="mailto:support@freshcart.com" class="hover:text-green-600"><i class="fa-regular fa-envelope  text-xs me-2 font-medium"></i><span>support@freshcart.com</span></a>
+      <div class="flex gap-4">
+        <a href="tel:+1 (800) 123-4567" class="hover:text-green-600"><i class="fa-solid fa-phone text-xs me-2 font-medium"></i><span>+1 (800) 123-4567</span></a>
+        <a href="mailto:support@freshcart.com" class="hover:text-green-600"><i class="fa-regular fa-envelope  text-xs me-2 font-medium"></i><span>support@freshcart.com</span></a>
+      </div>
       <span class="mx-2 w-px h-4 bg-gray-200"></span>
-      @if(authS.token() && isLoggedIn()){
-        <a routerLink="/profile" class="hover:text-green-600"><i class="fa-regular fa-user  text-xs me-1.5 font-medium"></i><span>{{userName()}}</span></a>
-        <a routerLink="/login" (click)="authS.logout()" class="hover:text-red-500"><i class="fa-solid fa-right-from-bracket text-xs me-1.5"></i><span>Sign Out</span></a>
-      }@else {
-        <a routerLink="/login" class="hover:text-green-600"><i class="fa-regular fa-user  text-xs me-2 font-medium"></i><span>Sign In</span></a>
-        <a routerLink="/signup" class="hover:text-green-600"><i class="fa-solid fa-user-plus text-xs me-2 font-medium"></i><span>Sign Up</span></a>
-      }
+      <div class="flex gap-4">
+        @if(authS.token() && isLoggedIn()){
+          <a routerLink="/profile" class="hover:text-green-600"><i class="fa-regular fa-user  text-xs me-1.5 font-medium"></i><span>{{userName()}}</span></a>
+          <a routerLink="/login" (click)="authS.logout()" class="hover:text-red-500"><i class="fa-solid fa-right-from-bracket text-xs me-1.5"></i><span>Sign Out</span></a>
+        }@else {
+          <a routerLink="/login" class="hover:text-green-600"><i class="fa-regular fa-user  text-xs me-2 font-medium"></i><span>Sign In</span></a>
+          <a routerLink="/signup" class="hover:text-green-600"><i class="fa-solid fa-user-plus text-xs me-2 font-medium"></i><span>Sign Up</span></a>
+        }
+      </div>
     </div>
   </div>
 </div>

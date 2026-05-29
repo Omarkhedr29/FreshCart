@@ -26,7 +26,7 @@ export class ProductCartComponent {
   });
   addToWishlist(id:string) {
     this.wishlistLoading.set(true)
-    this.cart_wishlistS.addProductToWishlist(id).subscribe({
+    this.cart_wishlistS.addProductToWishlist(id , this.product()).subscribe({
       next:(n:any)=>this.wishlistLoading.set(false),
       error:(e:any)=>this.wishlistLoading.set(false)
     })
@@ -40,7 +40,7 @@ export class ProductCartComponent {
   }
   addToCart(id:string) {
     this.cartLoading.set(true)
-    this.cart_wishlistS.AddProductToCart(id).subscribe({
+    this.cart_wishlistS.AddProductToCart(id , this.product()).subscribe({
       next:(n:any)=>{
         console.log(n);
         this.cartLoading.set(false)

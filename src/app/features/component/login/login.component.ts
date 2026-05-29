@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../../core/service/auth.service';
 import { ToastrService } from 'ngx-toastr';
+import { CartAndWishlisService } from '../../service/cart-and-wishlis.service';
 
 @Component({
   selector: 'app-login',
@@ -15,9 +16,10 @@ export class LoginComponent {
   fb = inject(FormBuilder)
   authS = inject(AuthService)
   toastr = inject(ToastrService);
-  routerS = inject(Router)
+  routerS = inject(Router);
   keepMe = viewChild<ElementRef<HTMLInputElement>>("keepIn")
   isLoading : WritableSignal<boolean> = signal(false)
+  cart_wish = inject(CartAndWishlisService);
 
 
 
@@ -38,7 +40,8 @@ export class LoginComponent {
           if(n.message == "success"){
             this.authS.setToken(n.token ,keepMeChecked);
             this.toastr.success("","login successfully");
-            this.routerS.navigate(["/home"]);
+            this.cart_wish.syncGuestCart()
+            this.cart_wish.syncGuestWishlist()
           }
         },
         error:(e)=>{

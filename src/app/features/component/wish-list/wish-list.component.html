@@ -103,7 +103,7 @@
                                         <span class="md:hidden lg:inline">View Cart</span>
                                     </a>
                                 }@else {
-                                    <button (click)="addToCart(item._id)" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[.5rem] text-sm font-medium transition-all bg-green-600 text-white hover:bg-green-700 duration-200">
+                                    <button (click)="addToCart(item._id, item)" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[.5rem] text-sm font-medium transition-all bg-green-600 text-white hover:bg-green-700 duration-200">
                                         <i class="fa-solid fa-cart-shopping text-xs"></i>
                                         <span class="md:hidden lg:inline">Add to Cart</span>
                                     </button>

@@ -1,4 +1,4 @@
-@if(!isLoading() && cart().products && cart().products.length === 0){
+@if(!isLoading() && ( !cart().products || cart().products.length === 0 ) ){
     <div class="min-h-[60vh] flex items-center justify-center px-4 mb-2">
         <div class="max-w-md text-center">
             <div class="relative mb-8">
@@ -15,23 +15,25 @@
                 Start Shopping
                 <i class="fa-solid fa-arrow-right text-sm"></i>
             </a>
-            <div class="mt-12 pt-8 border-t border-gray-100">
-                <p class="text-sm text-gray-400 mb-4">Popular Categories</p>
-                <div class="flex flex-wrap justify-center gap-2">
-                    <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
-                        Electronics
-                    </a>
-                    <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
-                        Fashion
-                    </a>
-                    <a routerLink="/home" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
-                        Home
-                    </a>
-                    <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
-                        Beauty
-                    </a>
+            @if (cart().products.length === 0) {
+                <div class="mt-12 pt-8 border-t border-gray-100">
+                    <p class="text-sm text-gray-400 mb-4">Popular Categories</p>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
+                            Electronics
+                        </a>
+                        <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
+                            Fashion
+                        </a>
+                        <a routerLink="/home" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
+                            Home
+                        </a>
+                        <a routerLink="/categories" class="px-4 py-2 bg-gray-50 hover:bg-green-50 hover:text-green-600 text-gray-600 rounded-full text-sm font-medium transition-colors">
+                            Beauty
+                        </a>
+                    </div>
                 </div>
-            </div>
+            }
         </div>
     </div>
 }

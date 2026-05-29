@@ -11,7 +11,7 @@ export class AuthService {
   http = inject(HttpClient);
   token = signal("");
   isP = inject(IsPlatformService)
-  routerS = inject(Router)
+  routerS = inject(Router)  
 
   constructor() {
     if(this.isP.isBrowser()){

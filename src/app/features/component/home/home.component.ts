@@ -4,8 +4,9 @@ import { CategoriesService } from '../../service/categories.service';
 import { IBrand_Category, IProduct } from '../../../core/model/data';
 import { ProductCartComponent } from "../product-cart/product-cart.component";
 import { ProductsService } from '../../service/products.service';
-import { timer } from 'rxjs';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { initFlowbite } from 'flowbite';
+import { IsPlatformService } from '../../../core/service/is-platform.service';
 
 @Component({
   selector: 'app-home',
@@ -20,9 +21,11 @@ export class HomeComponent {
   product:WritableSignal<IProduct[]> = signal([]);
   subscribe:WritableSignal<boolean> = signal(false);
   fb = inject(FormBuilder)
+  isP = inject(IsPlatformService)
 
 
-  constructor() { 
+
+  ngOnInit() { 
     this.categoriesS.getAllCategories().subscribe({
       next:(n:any)=>{this.categories.set(n.data);},
       error:(e:any)=>{console.log(e);}
@@ -31,17 +34,18 @@ export class HomeComponent {
       next:(n:any)=>{this.product.set(n.data);},
       error:(e:any)=>{console.log(e);}
     })
+    initFlowbite(); 
   }
 
+
+  
   subscribeForm : FormGroup = this.fb.group({
     email:[null , [Validators.required,Validators.email]],
   })
-
-
   onSubscribe() {
     if(this.subscribeForm.invalid) return;
     this.subscribeForm.reset();
     setTimeout(() => {this.subscribe.set(false)}, 3000);
     this.subscribe.set(true);
-}
+  }
 }

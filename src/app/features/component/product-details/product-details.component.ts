@@ -5,6 +5,7 @@ import { ProductsService } from '../../service/products.service';
 import { DecimalPipe } from '@angular/common';
 import { ProductCartComponent } from "../product-cart/product-cart.component";
 import { CartAndWishlisService } from '../../service/cart-and-wishlis.service';
+import { initFlowbite } from 'flowbite';
 
 @Component({
   selector: 'app-product-details',
@@ -45,6 +46,7 @@ export class ProductDetailsComponent {
           }
         })
     }})
+    setTimeout(() => { initFlowbite(); }, 200);
   }
   isInWishlist = computed(() => {
     return this.cart_wishlistS.wishlistProducts().some((item: any) => 
@@ -67,12 +69,31 @@ export class ProductDetailsComponent {
   }
   addToCart(id:string) {
     this.cartLoading.set(true)
-    this.cart_wishlistS.AddProductToCart(id).subscribe({
+    const cartList = this.cart_wishlistS.cartProducts() || [];
+    const currentCartItem = cartList.find(
+      (item: any) => item.product._id === id
+    );
+    const existingCount = currentCartItem ? currentCartItem.count : 0;
+    const finalCount = existingCount + this.quantityCount();
+    this.cart_wishlistS.AddProductToCart(id , this.product()).subscribe({
       next:(n:any)=>{
-        console.log(n);
-        this.cartLoading.set(false)
-        this.cartDone.set(true)
-        setTimeout(() => {this.cartDone.set(false);}, 2000);
+        if( this.quantityCount() > 1 ){
+          this.cart_wishlistS.updateCartProductQuantity(id , finalCount).subscribe({
+            next:(n:any)=>{
+              this.cartLoading.set(false)
+              this.cartDone.set(true)
+              setTimeout(() => {this.cartDone.set(false);}, 2000);
+            },
+            error:(e:any)=>{
+              this.cartLoading.set(false)
+              console.log(e);
+            }
+          })
+        }else{
+          this.cartLoading.set(false)
+          this.cartDone.set(true)
+          setTimeout(() => {this.cartDone.set(false);}, 2000);
+        }
       },
       error:(e:any)=>{
         console.log(e);
